@@ -135,7 +135,9 @@ final class DieuHanh: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowD
         let tn = NSMenu(), iTN = NSMenuItem(title: "Tính năng", action: nil, keyEquivalent: "")
         for (i, t) in TINH_NANG.enumerated() { if i == 3 { tn.addItem(.separator()) }; them(t.ten, #selector(chonTinhNang), the: i, dau: kho.c[keyPath: t.khoa], vao: tn) }
         iTN.submenu = tn; m.addItem(.separator()); m.addItem(iTN)
-        them("Cài đặt…", #selector(moCaiDat), phim: ","); them("Thoát TarooCursor", #selector(thoat), phim: "q")
+        them("Cài đặt…", #selector(moCaiDat), phim: ",")
+        them("Giới thiệu TarooCursor", #selector(moGioiThieu))
+        them("Thoát TarooCursor", #selector(thoat), phim: "q")
     }
     @objc private func chonBatTat() { batTat() }
     @objc private func chonTamAn() { tamAn(phut: 30) }
@@ -160,6 +162,10 @@ final class DieuHanh: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowD
         let m = manCaiDat ?? ManCaiDat(kho, self); manCaiDat = m
         if KiemThu.dang { m.cuaSo.orderBack(nil); return } // Lúc kiểm thì không cướp tiêu điểm.
         NSApp.setActivationPolicy(.regular); m.cuaSo.makeKeyAndOrderFront(nil); NSApp.activate()
+    }
+    @objc private func moGioiThieu() {
+        moCaiDat()
+        manCaiDat?.trang.lam("CaiDat.muc('gioiThieu')")
     }
     var cuaSoCaiDat: ManCaiDat? { manCaiDat }
     func windowWillClose(_ n: Notification) { manCaiDat = nil; kho.luu(); DispatchQueue.main.async { NSApp.setActivationPolicy(.accessory) } }

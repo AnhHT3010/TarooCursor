@@ -28,6 +28,19 @@ main > header { padding: 0 8px 12px; } .cuon { flex: 1; min-height: 0; overflow:
 .the { background: var(--mat); border: 1px solid var(--vien); border-radius: 20px; padding: 16px 20px; }
 .the > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; min-height: 24px; }
 .phai { min-height: 0; overflow: auto; padding: 32px 16px 16px 12px; display: flex; flex-direction: column; gap: 12px; }
+/* ---- Giới thiệu ---- */
+#app.gioi-thieu { grid-template-columns: 208px minmax(0, 1fr); }
+.gioi-thieu main { padding-right: 16px; }
+.gioi-thieu .cuon { width: 100%; max-width: 780px; }
+.thong-tin-app { display: flex; align-items: center; gap: 16px; }
+.thong-tin-app img { width: 64px; height: 64px; }
+.thong-tin-app h2 { font-size: 20px; }
+.giay-phep, .ban-phat-hanh + .nut { margin-top: 12px; }
+.giay-phep summary { cursor: pointer; color: var(--nhan-dam); width: fit-content; }
+.giay-phep pre { margin: 12px 0 0; padding: 12px; border-radius: 10px; background: var(--nen); white-space: pre-wrap; -webkit-user-select: text; user-select: text; }
+.ban-phat-hanh h3 { margin: 0; font-size: inherit; }
+.ban-phat-hanh time { white-space: nowrap; }
+.gioi-thieu :is(summary, button):focus-visible { outline: 2px solid var(--nhan); outline-offset: 2px; }
 /* ---- Sân chơi: một màn hình làm việc, đúng cỡ thật ---- */
 .san { position: relative; border-radius: 20px; border: 1px solid var(--vien-dam); overflow: hidden; font-size: 13px; background: linear-gradient(#d9ecfb, #f3f4ec 62%, #f8f1e2); isolation: isolate; }
 .choi .san { flex: 1; min-height: 240px; } .phai .san { height: 250px; flex: none; }

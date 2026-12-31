@@ -13,6 +13,16 @@ struct KhuChoi { var khung: NSRect, tru: [NSRect], giua: NSPoint, cuaSo: NSWindo
 
 /// Cửa sổ Cài đặt. Giao diện nằm ở web/cai-dat.*; ở đây chỉ đưa dữ liệu qua lại và làm những việc cần tới hệ thống.
 final class ManCaiDat {
+    private struct ThongTin: Encodable {
+        let phienBan = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+        let banDung = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
+        let macOSToiThieu = Bundle.main.object(forInfoDictionaryKey: "LSMinimumSystemVersion") as? String ?? ""
+        let banQuyen = Bundle.main.object(forInfoDictionaryKey: "NSHumanReadableCopyright") as? String ?? ""
+        let giayPhep = Bundle.main.url(forResource: "LICENSE", withExtension: nil)
+            .flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
+    }
+    private static let thongTin = ThongTin()
+
     let trang = Trang("cai-dat"), cuaSo: NSWindow
     private let kho: Kho, dh: DieuHanh
     private var khung: NSRect?, tru: [NSRect] = [], giua: NSPoint?, tuTrang = false
@@ -40,10 +50,10 @@ final class ManCaiDat {
 
     func gui() {
         if tuTrang { return } // Chính trang vừa đổi, nó đã có số mới.
-        struct Gui: Encodable { var c: CaiDat, nhanVat: [NhanVat], conTro: [KieuConTro], hien: Bool, moCungMay: Bool, phienBan: String, hinhApp: [String: String] }
+        struct Gui: Encodable { var c: CaiDat, nhanVat: [NhanVat], conTro: [KieuConTro], hien: Bool, moCungMay: Bool, thongTin: ThongTin, hinhApp: [String: String] }
         var hinh: [String: String] = [:]
         for l in kho.c.luat { if let u = NSWorkspace.shared.urlForApplication(withBundleIdentifier: l.id), let d = Self.png(NSWorkspace.shared.icon(forFile: u.path), 64) { hinh[l.id] = "data:image/png;base64," + d.base64EncodedString() } }
-        trang.lam("CaiDat.nhan(\(js(Gui(c: kho.c, nhanVat: kho.nhanVat, conTro: kho.conTro, hien: dh.dangHien, moCungMay: dh.moCungMay, phienBan: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "", hinhApp: hinh))))")
+        trang.lam("CaiDat.nhan(\(js(Gui(c: kho.c, nhanVat: kho.nhanVat, conTro: kho.conTro, hien: dh.dangHien, moCungMay: dh.moCungMay, thongTin: Self.thongTin, hinhApp: hinh))))")
     }
 
     private func nhan(_ m: [String: Any]) {
@@ -64,6 +74,8 @@ final class ManCaiDat {
         case "mo-cung-may": dh.moCungMay = m["bat"] as? Bool ?? false; gui()
         case "them-app": themApp()
         case "them-anh": themAnh()
+        case "ban-phat-hanh":
+            if let u = URL(string: "https://github.com/AnhHT3010/TarooCursor/releases") { NSWorkspace.shared.open(u) }
         case "xoa-rieng": xoaRieng(m["id"] as? String ?? "")
         case "tai-lai": DispatchQueue.main.async { [weak self] in self?.gui() }
         case "thoat": NSApp.terminate(nil)

@@ -23,13 +23,16 @@ cat > "$C/Info.plist" <<P
 <key>CFBundleIconFile</key><string>TarooCursor</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>$PB</string>
-<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleVersion</key><string>2</string>
 <key>CFBundleDevelopmentRegion</key><string>vi</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSUIElement</key><true/>
 <key>LSApplicationCategoryType</key><string>public.app-category.lifestyle</string>
 </dict></plist>
 P
+BAN_QUYEN=$(sed -n 's/^Copyright (c) /© /p' LICENSE)
+[ -n "$BAN_QUYEN" ]
+plutil -insert NSHumanReadableCopyright -string "$BAN_QUYEN" "$C/Info.plist"
 codesign --force --sign "${KY:--}" "$APP"
 echo "Xong: $APP"
 if [ "${1:-}" = "--phat-hanh" ]; then Z="ra/TarooCursor-$PB.zip"; rm -f "$Z"; ditto -c -k --keepParent "$APP" "$Z"; echo "Gói phát hành: $Z"; fi

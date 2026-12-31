@@ -8,7 +8,8 @@ interface Rieng extends CaiDatNhanVat { conTro: string; coConTro: number; xoayCo
 interface NV { id: string; ten: string; moTa: string; hinh?: string; emoji?: string; dang?: boolean; co: { nhoNhat: number; lonNhat: number; macDinh: number }; mau: { khoa: string; ten: string }[]; bangMau: { id: string; ten: string; mau: Record<string, string> }[]; hanh: { khoa: string; ten: string; moTa?: string; nhom: string; macDinh: boolean }[]; dongTac: { khoa: string; ten: string; nhom: string }[]; trangThai: { khoa: string; ten: string; dongTac: string; cach: string; gan?: boolean; macDinh?: string }[] }
 interface Nhac { id: string; bat: boolean; loi: string; phut: number; dongTac: string }
 interface C { bat: boolean; nhanVat: string; rieng: Record<string, Rieng>; tuTao: { id: string; ten: string; hinh?: string; emoji?: string }[]; anToanManHinh: boolean; dauCuaSo: boolean; batChuot: boolean; phimTat: boolean; thayConTro: boolean; hieuUng: boolean; batNhac: boolean; ngheBam: boolean; ngheCuon: boolean; nghePhim: boolean; ngheChep: boolean; ngheKeo: boolean; nhePin: boolean; nhac: Nhac[]; luat: { id: string; ten: string; man: string }[] }
-interface Dat { c: C; nhanVat: NV[]; conTro: { id: string; ten: string; xoay: number; duong: string }[]; hien: boolean; moCungMay: boolean; phienBan: string; hinhApp: Record<string, string> }
+interface ThongTin { phienBan: string; banDung: string; macOSToiThieu: string; banQuyen: string; giayPhep: string }
+interface Dat { c: C; nhanVat: NV[]; conTro: { id: string; ten: string; xoay: number; duong: string }[]; hien: boolean; moCungMay: boolean; thongTin: ThongTin; hinhApp: Record<string, string> }
 
 const bao = (m: unknown): void => window.webkit?.messageHandlers.app.postMessage(m);
 const goc = document.getElementById('app')!;
@@ -27,6 +28,7 @@ const HINH: Record<string, string> = {
   san: '<path d="M4 5l5.5 14 2-6 6-2z"/><path d="M16 17l4 3M19 14l2 .5"/>', nhanVat: '<path d="M5 9V4l4 3h6l4-3v5c1 6-2 11-7 11S4 15 5 9z"/><path d="M9.5 12v.5M14.5 12v.5M11 16h2"/>', conTro: '<path d="M5 3l14 8-6 2-3 6z"/>',
   hanh: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>', nhac: '<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 21h4"/>', app: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M16.500 14v5M14 16.500h5"/>', chung: '<circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.300 6.300l1.500 1.500M16.200 16.200l1.500 1.500M17.700 6.300l-1.500 1.500M7.800 16.200l-1.500 1.500"/>',
   tinhNang: '<rect x="3" y="5" width="18" height="6" rx="3"/><circle cx="18" cy="8" r="1"/><rect x="3" y="13" width="18" height="6" rx="3"/><circle cx="6" cy="16" r="1"/>',
+  gioiThieu: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
   but: '<path d="M5 19l1-4L16 5l3 3L9 18z"/>', ve: '<path d="M5 12a7 7 0 107-7H7M10 2L7 5l3 3"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', cam: '<circle cx="12" cy="12" r="8"/><path d="M6.500 6.500l11 11"/>', tu: '<path d="M12 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>', mui: '<path d="M7 10l5 5 5-5"/>', anh: '<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M5 17l5-5 4 4 2-2 3 3"/><circle cx="15" cy="9" r="1"/>',
 };
 const i = (t: string): string => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${HINH[t]}</svg>`;
@@ -210,7 +212,40 @@ const trangNhac = (): Con[] => [baoTat('batNhac', 'Các lời nhắc đang im'),
 const trangApp = (): Con[] => [the('', dongTat('Ẩn khi có ứng dụng toàn màn hình', 'Khi xem phim, trình chiếu, chơi game.', S.c.anToanManHinh, (b) => doi(() => { S.c.anToanManHinh = b; }))),
   the('Luật theo ứng dụng', !S.c.luat.length && h('p', { lop: 'rong' }, `Chưa có ứng dụng nào. ${nv().ten} xuất hiện ở mọi nơi.`), ...S.c.luat.map((l) => h('div', { lop: 'dong' }, S.hinhApp[l.id] && h('img', { lop: 'app', src: S.hinhApp[l.id], alt: '' }), h('div', { lop: 'ten' }, l.ten), doan(`Khi dùng ${l.ten}`, [['an', 'Ẩn'], ['yen', 'Ngồi yên']], l.man, (k) => doi(() => { l.man = k; })), h('button', { lop: 'dong-lai', html: i('x'), 'aria-label': `Bỏ ${l.ten}`, onclick: () => doi(() => { S.c.luat = S.c.luat.filter((q) => q.id !== l.id); }, true) }))), h('button', { lop: 'nut', style: 'margin-top:8px', onclick: () => bao({ t: 'them-app' }) }, 'Thêm ứng dụng…'))];
 const trangChung = (): Con[] => [the('', dongTat('Mở cùng máy', undefined, S.moCungMay, (b) => bao({ t: 'mo-cung-may', bat: b })), dongTat('Phím tắt ⌃⌥T', 'Ẩn hoặc hiện nhân vật ở bất kỳ đâu.', S.c.phimTat, (b) => doi(() => { S.c.phimTat = b; }))),
-  the('Riêng tư', h('p', { lop: 'phu' }, 'TarooCursor không xin quyền nào và không gửi gì ra mạng. App biết vị trí chuột, vị trí các cửa sổ, và rằng bạn vừa gõ hay vừa chép. Trong các phím, app chỉ nhận ra phím Space; các phím khác, nội dung chép và nội dung cửa sổ thì không biết. Từng thứ tắt được ở mục Tính năng.')), S.phienBan && h('p', { lop: 'phu', style: 'padding:0 8px' }, `Phiên bản ${S.phienBan}`), h('div', {}, h('button', { lop: 'nut', onclick: () => bao({ t: 'thoat' }) }, 'Thoát TarooCursor'))];
+  the('Riêng tư', h('p', { lop: 'phu' }, 'TarooCursor không xin quyền nào và không gửi gì ra mạng. App biết vị trí chuột, vị trí các cửa sổ, và rằng bạn vừa gõ hay vừa chép. Trong các phím, app chỉ nhận ra phím Space; các phím khác, nội dung chép và nội dung cửa sổ thì không biết. Từng thứ tắt được ở mục Tính năng.')), S.thongTin.phienBan && h('p', { lop: 'phu', style: 'padding:0 8px' }, `Phiên bản ${S.thongTin.phienBan}`), h('div', {}, h('button', { lop: 'nut', onclick: () => bao({ t: 'thoat' }) }, 'Thoát TarooCursor'))];
+
+const PHAT_HANH_MACOS = [
+  {
+    phienBan: '0.2.1',
+    ngay: '2026-12-31',
+    noiDung: 'Thêm mục Giới thiệu với thông tin bản quyền, giấy phép MIT, phiên bản đang chạy và lịch sử phát hành.',
+  },
+  {
+    phienBan: '0.2.0',
+    ngay: '2026-12-31',
+    noiDung: 'Bảy nhân vật, tùy chỉnh con trỏ, nhắc nghỉ và thêm nhân vật từ ảnh hoặc emoji.',
+  },
+];
+
+const trangGioiThieu = (): Con[] => {
+  const { phienBan, banDung, macOSToiThieu, banQuyen, giayPhep } = S.thongTin;
+  return [
+    the('', h('div', { lop: 'thong-tin-app' },
+      h('img', { src: 'bieu-tuong.png', alt: '' }),
+      h('div', {},
+        h('h2', {}, 'TarooCursor cho macOS'),
+        h('p', { lop: 'phu' }, phienBan ? `Phiên bản đang chạy ${phienBan}${banDung ? ` (bản dựng ${banDung})` : ''}` : 'Chưa có thông tin phiên bản'),
+        macOSToiThieu && h('p', { lop: 'phu' }, `Yêu cầu macOS ${macOSToiThieu} trở lên`)))),
+    the('Bản quyền và giấy phép',
+      banQuyen && h('p', {}, banQuyen),
+      giayPhep && h('details', { lop: 'giay-phep' }, h('summary', {}, 'Đọc giấy phép MIT'), h('pre', {}, giayPhep.trim()))),
+    the('Lịch sử phiên bản',
+      ...PHAT_HANH_MACOS.map((ban) => h('div', { lop: 'dong ban-phat-hanh' },
+        h('div', { lop: 'ten' }, h('h3', {}, `Phiên bản ${ban.phienBan}`), h('p', { lop: 'phu' }, ban.noiDung)),
+        h('time', { lop: 'phu', datetime: ban.ngay }, new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(ban.ngay))))),
+      h('button', { lop: 'nut nho', onclick: () => bao({ t: 'ban-phat-hanh' }) }, 'Xem các bản phát hành trên GitHub')),
+  ];
+};
 
 /** Bảng chọn động tác cho một việc. */
 const chonDongTac = (v: ViecGan): void => {
@@ -223,17 +258,18 @@ const chonDongTac = (v: ViecGan): void => {
   nen.onclick = (e) => { if (e.target === nen) dong(); }; addEventListener('keydown', thoat, true); goc.append(nen); veHet(); baoKhu();
 };
 
-const MUC: [string, string, () => Con[]][] = [['san', 'Sân chơi', trangSan], ['nhanVat', 'Nhân vật', trangNhanVat], ['conTro', 'Con trỏ', trangConTro], ['hanh', 'Hành vi', trangHanh], ['tinhNang', 'Tính năng', trangTinhNang], ['nhac', 'Nhắc nhở', trangNhac], ['app', 'Ứng dụng', trangApp], ['chung', 'Cài đặt chung', trangChung]];
+const MUC: [string, string, () => Con[]][] = [['san', 'Sân chơi', trangSan], ['nhanVat', 'Nhân vật', trangNhanVat], ['conTro', 'Con trỏ', trangConTro], ['hanh', 'Hành vi', trangHanh], ['tinhNang', 'Tính năng', trangTinhNang], ['nhac', 'Nhắc nhở', trangNhac], ['app', 'Ứng dụng', trangApp], ['chung', 'Cài đặt chung', trangChung], ['gioiThieu', 'Giới thiệu', trangGioiThieu]];
 let mucCu = '';
 const dung = (): void => {
   const cuon = mucCu === muc ? goc.querySelector('.cuon')?.scrollTop ?? 0 : 0, cuonP = goc.querySelector('.phai, .noi.chinh')?.scrollTop ?? 0; mucCu = muc; cacO = []; sangToi.clear();
-  const [, ten, f] = MUC.find((m) => m[0] === muc)!, trongSan = muc === 'san';
+  const [, ten, f] = MUC.find((m) => m[0] === muc)!, trongSan = muc === 'san', gioiThieu = muc === 'gioiThieu';
   goc.replaceChildren(
     h('aside', {}, h('div', { lop: 'hieu' }, h('img', { src: 'bieu-tuong.png', alt: '' }), 'TarooCursor'), h('nav', {}, ...MUC.map(([k, t]) => h('button', { 'aria-current': k === muc ? 'page' : undefined, html: `${i(k)}<span>${t}</span>`, onclick: () => { muc = k; loi = ''; dung(); } }))),
       h('div', { lop: 'cong' }, 'Hiện nhân vật', congTac(S.hien, 'Hiện nhân vật trên màn hình', (b) => b ? bao({ t: 'hien' }) : doi(() => { S.c.bat = false; })))),
     h('main', { lop: trongSan ? 'choi' : '' }, !trongSan && h('header', {}, h('h1', {}, ten)), ...(trongSan ? f() : [h('div', { lop: 'cuon' }, ...f())])),
-    trongSan ? '' : h('div', { lop: 'phai' }, san(), muc === 'nhanVat' && thanhNhanVat()));
+    trongSan || gioiThieu ? '' : h('div', { lop: 'phai' }, san(), muc === 'nhanVat' && thanhNhanVat()));
   goc.classList.toggle('rong', trongSan);
+  goc.classList.toggle('gioi-thieu', gioiThieu);
   const q = goc.querySelector('.cuon'); if (q) q.scrollTop = cuon; const ph = goc.querySelector('.phai, .noi.chinh'); if (ph) ph.scrollTop = cuonP;
   veTro(); veHet(); baoKhu();
 };
@@ -249,7 +285,7 @@ const CaiDat = {
   ao(b: boolean): void { aoDang = b; goc.querySelector('.san')?.classList.toggle('ao', b); },
   ban(b: boolean): void { ban = b; loi = ''; if (S) dung(); },
   loi(t: string): void { loi = t; dung(); },
-  muc(k: string): void { muc = k; dung(); },
+  muc(k: string): void { muc = k; if (S) dung(); },
 };
 declare global { interface Window { CaiDat: typeof CaiDat } }
 window.CaiDat = CaiDat;
