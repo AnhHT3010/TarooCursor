@@ -10,7 +10,7 @@ APP="ra/TarooCursor.app"; C="$APP/Contents"
 rm -rf "$APP"; mkdir -p "$C/MacOS" "$C/Resources"
 cp "$BIN/TarooCursor" "$C/MacOS/TarooCursor"
 cp -R ra/web "$C/Resources/web"
-cp tai-nguyen/TarooCursor.icns tai-nguyen/menu.png "$C/Resources/"
+cp LICENSE tai-nguyen/TarooCursor.icns tai-nguyen/menu.png "$C/Resources/"
 PB=$(node -p "require('./package.json').version" 2>/dev/null || echo 0.1.0)
 cat > "$C/Info.plist" <<P
 <?xml version="1.0" encoding="UTF-8"?>

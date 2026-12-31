@@ -1,24 +1,74 @@
 # TarooCursor
 
-[English](README.md)
+[English](README.md) · [Tải ứng dụng](https://github.com/AnhHT3010/TarooCursor/releases) · [Hướng dẫn đóng góp](CONTRIBUTING.md)
 
-![Sáu con ở năm góc nhìn](tai-nguyen/gioi-thieu/nhan-vat.webp)
+TarooCursor là bạn đồng hành trên màn hình Mac. Nhân vật chạy theo chuột, phản ứng khi bạn bấm hoặc kéo tệp, đậu lên cửa sổ và có thể thay hình con trỏ. Ứng dụng có giao diện tiếng Việt.
 
-App macOS cho một nhân vật sống trên màn hình: thay con trỏ chuột, chạy theo bạn, đậu lên cửa sổ, nhắc bạn uống nước. Có Taroo, sáu con vẽ tay, và nhân vật bạn tự thêm từ ảnh hay emoji.
+![Sáu nhân vật TarooCursor ở năm góc nhìn](tai-nguyen/gioi-thieu/nhan-vat.webp)
 
-Chạy từ macOS 14. Không xin quyền nào, không gửi gì ra mạng.
+## Tải và cài đặt
 
-## Cài
+| Nền tảng | Phiên bản và kiến trúc | Gói cài đặt |
+| --- | --- | --- |
+| macOS 14 Sonoma, macOS 15 Sequoia, macOS 26 Tahoe | Tối thiểu macOS 14.0, hỗ trợ Apple Silicon (arm64) và Intel (x86_64) | Một gói Universal `TarooCursor-<phiên bản>.zip` |
+| macOS 13 Ventura trở xuống | Dưới phiên bản tối thiểu | — |
+| Windows 10 và 11 | Chưa hỗ trợ | Chưa có bộ cài |
 
+Các phiên bản macOS trên là phạm vi theo cấu hình build. GitHub Actions chạy build trên macOS 15. Bạn có thể đề xuất làm bản Windows qua [GitHub Issues](https://github.com/AnhHT3010/TarooCursor/issues).
+
+### Cài trên macOS
+
+1. Mở [GitHub Releases](https://github.com/AnhHT3010/TarooCursor/releases) và tìm `TarooCursor-<phiên bản>.zip` trong mục **Assets**. Nếu chưa có gói ZIP ứng dụng, [dựng từ mã nguồn](#dựng-từ-mã-nguồn).
+2. Giải nén rồi chuyển `TarooCursor.app` vào **Applications** (Ứng dụng).
+3. Mở app. Dùng biểu tượng TarooCursor trên thanh menu để chọn nhân vật hoặc mở **Cài đặt…**.
+
+Gói mặc định được ký ad-hoc. Nếu macOS chặn bản tải mà bạn tin cậy, xem cách mở trong **Cài đặt hệ thống → Quyền riêng tư & Bảo mật**. [Hướng dẫn của Apple](https://support.apple.com/vi-vn/102445)
+
+Để cập nhật, chọn **Thoát TarooCursor** trên thanh menu rồi thay app trong **Applications**. Để gỡ, thoát app rồi xóa `/Applications/TarooCursor.app`. Nếu muốn xóa cả cài đặt cá nhân, xóa thêm `~/Library/Application Support/TarooCursor`.
+
+## Tính năng
+
+- Chọn Taroo, mèo, thỏ, hamster phi hành gia, vịt, thú mỏ vịt thám tử hoặc capybara chủ tịch. Bạn cũng có thể tạo nhân vật từ ảnh hoặc emoji.
+- Mỗi nhân vật phản ứng theo cách riêng. Mèo cào vào chỗ bấm, capybara đóng dấu và thỏ kéo xe cà rốt theo tệp.
+- Tùy chỉnh hình dáng, màu, kích thước, góc xoay và emoji gắn lên con trỏ.
+- Đặt lời nhắc uống nước, vận động và nghỉ mắt.
+
+## Dựng từ mã nguồn
+
+Cần máy Mac chạy macOS 14 trở lên, Xcode có Swift 5.10 trở lên, Node.js 20+ và pnpm. CI dùng Node.js 22 và pnpm 10.
+
+```bash
+git clone https://github.com/AnhHT3010/TarooCursor.git
+cd TarooCursor
+pnpm install --frozen-lockfile
+pnpm app
+open ra/TarooCursor.app
 ```
-pnpm install
-./scripts/dong-goi.sh --cai   # dựng, cài vào /Applications, mở lên
-./scripts/dong-goi.sh         # chỉ dựng, app nằm ở ra/
+
+Dùng `pnpm cai` để dựng, cài vào `/Applications` và mở app. Lệnh này thay thế bản đã cài tại đường dẫn đó.
+
+### Xuất gói phát hành macOS
+
+```bash
+pnpm install --frozen-lockfile
+./scripts/dong-goi.sh --phat-hanh
 ```
 
-Gỡ: thoát app rồi xoá `/Applications/TarooCursor.app` và `~/Library/Application Support/TarooCursor`.
+Lệnh tạo bản Universal tại `ra/TarooCursor.app` và gói `ra/TarooCursor-<phiên bản>.zip`. Tên gói lấy phiên bản trong [package.json](package.json). Có thể đặt `KY="Developer ID Application: …"` khi chạy lệnh để ký bằng chứng chỉ Developer ID trên máy. Công chứng với Apple là bước riêng.
 
-App ký tạm (ad-hoc) nên chỉ hợp để dùng trên máy đã dựng nó. Muốn gửi cho người khác thì ký bằng chứng chỉ Developer ID (`KY="Developer ID Application: ..." ./scripts/dong-goi.sh`) và công chứng với Apple. App dùng API riêng của macOS nên không lên App Store được.
+[Workflow GitHub Actions](.github/workflows/dung.yml) lưu ZIP dưới dạng artifact. Khi đẩy tag `v*`, workflow còn tạo bản GitHub Release ở trạng thái **Draft**. Người duy trì có thể đặt tag khớp với phiên bản gói, kiểm tra ZIP và ghi chú phát hành, rồi công bố bản nháp để người dùng tải trong Releases.
+
+## Đóng góp
+
+Bạn có thể báo lỗi, góp ý tính năng, bổ sung tài liệu, sửa mã hoặc đóng góp tranh gốc bằng tiếng Việt hoặc tiếng Anh.
+
+1. Tìm trong [Issues](https://github.com/AnhHT3010/TarooCursor/issues) xem đã có báo cáo tương tự chưa. Khi báo lỗi, ghi phiên bản app, phiên bản macOS, loại chip và các bước tái hiện.
+2. Dùng fork hoặc nhánh bạn có quyền đẩy lên. Chạy các lệnh trong [CONTRIBUTING.md](CONTRIBUTING.md).
+3. Mở [pull request](https://github.com/AnhHT3010/TarooCursor/pulls), mô tả thay đổi và kết quả kiểm tra. Kèm ảnh hoặc video ngắn nếu thay đổi giao diện hay chuyển động.
+
+## Quyền riêng tư
+
+Ứng dụng không xin thêm quyền hệ thống và không gửi yêu cầu mạng. Các công tắc bên dưới cho bạn chọn tín hiệu mà app được đọc.
 
 ## Bật tắt tính năng
 
@@ -128,3 +178,7 @@ App trả con trỏ gốc khi ẩn nhân vật và khi thoát. Một tiến trì
 `./scripts/chay-kiem.sh <thư mục tạm>` mở bản vừa dựng với thư mục cài đặt riêng, rồi `python3 scripts/kiem.py <thư mục tạm>` chạy 11 mục: bấm, nhấc, thả dù, đậu cửa sổ, thay và trả con trỏ, bong bóng, ẩn hiện. `python3 scripts/kiem-nhan-vat.py <thư mục tạm>` kiểm từng loại nhân vật và sân chơi, `scripts/kiem-con-tro.sh` kiểm việc trả con trỏ gốc.
 
 Phím Space: app chỉ hỏi hệ thống phím Space có đang được nhấn không để nhân vật đáp lại, không đọc các phím khác và không lưu gì.
+
+## Giấy phép
+
+TarooCursor được phát hành theo [giấy phép MIT](LICENSE).
