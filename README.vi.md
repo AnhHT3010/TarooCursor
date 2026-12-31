@@ -1,5 +1,9 @@
 # TarooCursor
 
+[![Tải cho macOS v0.2.1](https://img.shields.io/badge/T%E1%BA%A3i%20cho%20macOS-v0.2.1-2566f5?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/AnhHT3010/TarooCursor/releases/download/v0.2.1/TarooCursor-0.2.1.zip)
+
+macOS 14 trở lên · Apple Silicon và Intel · Tệp ZIP chứa `TarooCursor.app`
+
 [English](README.md) · [Tải ứng dụng](https://github.com/AnhHT3010/TarooCursor/releases) · [Hướng dẫn đóng góp](CONTRIBUTING.md)
 
 TarooCursor là bạn đồng hành trên màn hình Mac. Nhân vật chạy theo chuột, phản ứng khi bạn bấm hoặc kéo tệp, đậu lên cửa sổ và có thể thay hình con trỏ. Ứng dụng có giao diện tiếng Việt.
@@ -18,9 +22,9 @@ Các phiên bản macOS trên là phạm vi theo cấu hình build. GitHub Actio
 
 ### Cài trên macOS
 
-1. Mở [GitHub Releases](https://github.com/AnhHT3010/TarooCursor/releases) và tìm `TarooCursor-<phiên bản>.zip` trong mục **Assets**. Nếu chưa có gói ZIP ứng dụng, [dựng từ mã nguồn](#dựng-từ-mã-nguồn).
-2. Giải nén rồi chuyển `TarooCursor.app` vào **Applications** (Ứng dụng).
-3. Mở app. Dùng biểu tượng TarooCursor trên thanh menu để chọn nhân vật hoặc mở **Cài đặt…**.
+1. Bấm nút tải ở đầu trang để lấy `TarooCursor-0.2.1.zip`. Xem các phiên bản khác trong [GitHub Releases](https://github.com/AnhHT3010/TarooCursor/releases).
+2. Bấm đúp tệp ZIP trong Finder để giải nén, rồi kéo `TarooCursor.app` vào **Applications** (Ứng dụng).
+3. Mở TarooCursor từ **Ứng dụng**. Biểu tượng TarooCursor sẽ hiện trên thanh menu macOS để bạn chọn nhân vật hoặc mở **Cài đặt…**.
 
 Gói mặc định được ký ad-hoc. Nếu macOS chặn bản tải mà bạn tin cậy, xem cách mở trong **Cài đặt hệ thống → Quyền riêng tư & Bảo mật**. [Hướng dẫn của Apple](https://support.apple.com/vi-vn/102445)
 

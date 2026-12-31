@@ -1,5 +1,9 @@
 # TarooCursor
 
+[![Download for macOS v0.2.1](https://img.shields.io/badge/Download%20for%20macOS-v0.2.1-2566f5?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/AnhHT3010/TarooCursor/releases/download/v0.2.1/TarooCursor-0.2.1.zip)
+
+macOS 14 or later · Apple Silicon and Intel · ZIP containing `TarooCursor.app`
+
 [Tiếng Việt](README.vi.md) · [Downloads](https://github.com/AnhHT3010/TarooCursor/releases) · [Contributing](CONTRIBUTING.md)
 
 A desktop companion for macOS. It follows your mouse, reacts to what you do, perches on windows, and can replace the system pointer. The app interface is in Vietnamese.
@@ -18,9 +22,9 @@ The macOS versions above describe the build target. GitHub Actions builds on mac
 
 ### Install on macOS
 
-1. Open [GitHub Releases](https://github.com/AnhHT3010/TarooCursor/releases) and look for `TarooCursor-<version>.zip` under **Assets**. If no app ZIP is listed, [build from source](#build-from-source).
-2. Unzip the archive and move `TarooCursor.app` to **Applications**.
-3. Open the app and use the TarooCursor icon in the menu bar to choose a character or open **Cài đặt…** (Settings).
+1. Use the download button at the top of this page to get `TarooCursor-0.2.1.zip`. [GitHub Releases](https://github.com/AnhHT3010/TarooCursor/releases) lists the available versions.
+2. Double-click the ZIP in Finder to reveal `TarooCursor.app`, then drag the app to **Applications**.
+3. Open TarooCursor from **Applications**. Its icon appears in the macOS menu bar, where you can choose a character or open **Cài đặt…** (Settings).
 
 The packaging script uses ad-hoc signing by default. If macOS blocks a build you trust, Apple documents how to open it in **System Settings → Privacy & Security**. [Apple Support](https://support.apple.com/en-us/102445)
 
