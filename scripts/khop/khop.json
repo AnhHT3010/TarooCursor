@@ -1,0 +1,47 @@
+{
+ "do": {
+  "may-anh": {"rong": 250, "truc": [0.5, 0.5]}, "ca-rot": {"rong": 250, "truc": [0.42, 0.5]}, "phao": {"rong": 210, "truc": [0.25, 0.8], "goc": 0},
+  "phim": {"rong": 340, "truc": [0.5, 0.2]}, "kinh-to": {"rong": 190, "truc": [0.5, 0.86], "goc": 14}, "tim": {"rong": 120, "truc": [0.5, 0.5]},
+  "o": {"rong": 420, "truc": [0.5, 0.95]}, "xe": {"rong": 600, "truc": [0.5, 0.9]}, "banh": {"rong": 150, "truc": [0.5, 0.5]}, "so": {"rong": 250, "truc": [0.5, 0.5]}, "may-tinh": {"rong": 470, "truc": [0.5, 0.98]}, "ban-lam": {"rong": 400, "truc": [0.5, 0.99]}, "laptop": {"rong": 360, "truc": [0.5, 0.98]}, "may-chu": {"rong": 400, "truc": [0.5, 0.98]}, "long": {"rong": 1240, "truc": [0.5, 0.5]}, "len": {"rong": 330, "truc": [0.5, 0.5]},
+  "phao-boi": {"rong": 640, "truc": [0.5, 0.5]}, "ghe": {"rong": 620, "truc": [0.5, 0.97]}, "trung": {"rong": 170, "truc": [0.5, 0.97]}, "ban-dieu-khien": {"rong": 380, "truc": [0.5, 0.98]}, "tra": {"rong": 190, "truc": [0.45, 0.7]}, "giay": {"rong": 230, "truc": [0.5, 0.5]},
+  "trong": {"rong": 330, "truc": [0.5, 0.97]}, "goi": {"rong": 480, "truc": [0.5, 0.7]}, "du": {"rong": 800, "truc": [0.5, 0.98]}, "to": {"rong": 600, "truc": [0.5, 0.8]}, "hop": {"rong": 640, "truc": [0.5, 0.95]},
+  "co": {"rong": 270, "truc": [0.12, 0.8]}, "lua": {"rong": 150, "truc": [0.5, 0.06]}, "dau": {"rong": 185, "truc": [0.5, 0.2]},
+  "but": {"rong": 66, "truc": [0.45, 0.42]}, "chuot": {"rong": 230, "truc": [0.6, 0.62]}, "den": {"rong": 250, "truc": [0.5, 0.96]}
+ },
+ "meo-mun": {
+  "coChan": 88, "ban": 48,
+  "rong": {"dau": 625, "than": 335, "tay": 118, "chan": 205, "duoi": 98},
+  "truc": {"dau": [0.5, 0.93], "than": [0.5, 0.97], "tay": [0.47, 0.19], "chan": [0.33, 0.22], "duoi": [0.5, 0.1]},
+  "moc": {"hong": [0, -62], "co": [6, -322], "vaiN": [-92, -262], "vaiF": [92, -268], "haN": [-78, -112], "haF": [58, -118], "gocDuoi": [-118, -62], "duoiGoc": -100, "duoiCong": -170, "taiY": -390, "taiCao": 210, "mem": 0.9, "mat": [70, -190, 230, 170], "duoiThang": 180}
+ },
+ "tho": {
+  "coChan": 84, "ban": 44, "nhuom": [[[254, 254, 254], [253, 248, 242]]], "nhuomSau": [[[253, 153, 160], [253, 248, 242]]],
+  "rong": {"dau": 510, "than": 350, "tay": 116, "chan": 195, "duoi": 112},
+  "truc": {"dau": [0.5, 0.95], "than": [0.57, 0.97], "tay": [0.42, 0.2], "chan": [0.27, 0.22], "duoi": [0.8, 0.5]},
+  "moc": {"hong": [0, -62], "co": [2, -318], "vaiN": [-78, -240], "vaiF": [80, -244], "haN": [-70, -104], "haF": [54, -110], "gocDuoi": [-128, -66], "duoiGoc": 0, "duoiCong": 0, "taiY": -390, "taiCao": 260, "mem": 1.1, "mat": [60, -200, 190, 160], "duoiSan": true}
+ },
+ "hamster": {
+  "coChan": 84, "ban": 46,
+  "rong": {"dau": 715, "than": 385, "tay": 116, "chan": 172, "duoi": 215},
+  "truc": {"dau": [0.54, 0.95], "than": [0.5, 0.97], "tay": [0.48, 0.19], "chan": [0.36, 0.22], "duoi": [0.68, 0.5]},
+  "moc": {"hong": [0, -66], "co": [4, -318], "vaiN": [-128, -248], "vaiF": [128, -248], "haN": [-84, -112], "haF": [70, -118], "gocDuoi": [-138, -190], "duoiGoc": 0, "duoiCong": 0, "taiY": -440, "taiCao": 200, "mem": 0, "mat": [70, -270, 240, 180], "duoiSan": true}
+ },
+ "vit": {
+  "coChan": 62, "ban": 20, "duoi": false,
+  "rong": {"dau": 600, "than": 470, "tay": 150, "chan": 172},
+  "truc": {"dau": [0.48, 0.95], "than": [0.56, 0.97], "tay": [0.42, 0.14], "chan": [0.31, 0.16]},
+  "moc": {"hong": [0, -88], "co": [22, -292], "vaiN": [-104, -262], "vaiF": [132, -262], "haN": [-62, -84], "haF": [66, -90], "gocDuoi": [0, 0], "duoiGoc": 0, "duoiCong": 0, "taiY": -470, "taiCao": 170, "mem": 0.8, "mat": [90, -240, 220, 170]}
+ },
+ "mo-vit": {
+  "coChan": 80, "ban": 44,
+  "rong": {"dau": 630, "than": 420, "tay": 122, "chan": 184, "duoi": 205},
+  "truc": {"dau": [0.52, 0.95], "than": [0.51, 0.97], "tay": [0.42, 0.18], "chan": [0.33, 0.2], "duoi": [0.5, 0.08]},
+  "moc": {"hong": [0, -70], "co": [4, -330], "vaiN": [-106, -218], "vaiF": [112, -222], "haN": [-74, -100], "haF": [66, -106], "gocDuoi": [-92, -62], "duoiGoc": -122, "duoiCong": -14, "taiY": -480, "taiCao": 180, "mem": 0.35, "mat": [90, -250, 210, 160], "duoiThang": 0}
+ },
+ "capybara": {
+  "coChan": 84, "vaMieng": [236, 112, 106], "nhuom": [[[244, 154, 88], [244, 167, 107]]], "ban": 50, "duoi": false,
+  "rong": {"dau": 690, "than": 400, "tay": 120, "chan": 176},
+  "truc": {"dau": [0.5, 0.95], "than": [0.5, 0.97], "tay": [0.45, 0.19], "chan": [0.42, 0.24]},
+  "moc": {"hong": [0, -70], "co": [4, -296], "vaiN": [-138, -236], "vaiF": [140, -236], "haN": [-82, -110], "haF": [66, -116], "gocDuoi": [0, 0], "duoiGoc": 0, "duoiCong": 0, "taiY": -480, "taiCao": 170, "mem": 0.5, "mat": [90, -250, 230, 170]}
+ }
+}

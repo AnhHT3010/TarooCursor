@@ -1,0 +1,47 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; -webkit-user-select: none; user-select: none; }
+#go { position: absolute; left: -999px; top: 0; width: 10px; }
+/* Khung vô hình đặt đúng chỗ cửa sổ thật, để nhân vật biết mà đậu lên. */
+.cua-so { position: absolute; }
+[data-taroo] { opacity: var(--mo, 1); }
+
+.bong { position: absolute; left: 0; top: 0; z-index: 2147483000; box-sizing: border-box; width: max-content; max-width: 268px; padding: 12px 14px; border-radius: 16px; background: #fffaf3; border: 2.5px solid #46200f; color: #3a1b0d; font: 500 14px/1.4 -apple-system, system-ui, sans-serif; text-wrap: pretty; transform-origin: var(--goc, 50%) 100%; animation: hien .26s cubic-bezier(.22, 1, .36, 1); }
+.bong::after { content: ''; position: absolute; bottom: -8.5px; left: calc(var(--goc, 50%) - 7px); width: 12px; height: 12px; background: inherit; border: solid #46200f; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); border-bottom-right-radius: 3px; }
+.bong p { margin: 0; }
+.bong div { display: flex; gap: 8px; margin-top: 10px; }
+.bong button { flex: 1; font: 600 13px/1 -apple-system, system-ui, sans-serif; padding: 9px 12px; border-radius: 10px; border: 0; background: #46200f; color: #fffaf3; white-space: nowrap; }
+.bong button.phu { background: #f3e2cd; color: #46200f; }
+.bong button.nhan { transform: scale(.96); }
+@keyframes hien { from { opacity: 0; scale: .9; } }
+@media (prefers-reduced-motion: reduce) { .bong { animation: none; } }
+
+/* Nhân vật nhãn dán: --cao là chiều cao người dùng chọn, chân là tâm biến đổi. */
+.nd { position: fixed; left: 0; top: 0; z-index: 2147482000; pointer-events: none; will-change: translate; }
+.nd-than { position: absolute; left: 0; bottom: 0; width: var(--cao); height: var(--cao); margin-left: calc(var(--cao) / -2); transform-origin: 50% 100%; }
+.nd-anh { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.nd-chu { position: absolute; left: -20%; right: -20%; bottom: 0; text-align: center; font: calc(var(--cao) * .86)/1.05 'Apple Color Emoji', system-ui; }
+.nd-hat { position: fixed; z-index: 2147482001; pointer-events: none; font-style: normal; line-height: 1; }
+.nd-ve { position: absolute; max-width: none; transform-origin: 50% 100%; }
+/* Nối nhân vật với tay bạn. */
+.day-keo { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2147481900; pointer-events: none; opacity: var(--mo, 1); }
+.song { position: fixed; z-index: 2147482700; pointer-events: none; } .song::before { content: ''; position: absolute; width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1); border-radius: 50%; border: 2.5px solid #ffb02e; animation: song .45s cubic-bezier(.2, .8, .4, 1) both; }
+.song i { position: absolute; left: -1.5px; top: 0; width: 3px; height: 9px; border-radius: 3px; background: #46200f; transform-origin: 50% 0; animation: tia .45s cubic-bezier(.2, .8, .4, 1) both; }
+@keyframes song { from { transform: scale(.25); opacity: 1; } to { transform: scale(1); opacity: 0; } } @keyframes tia { from { transform: rotate(var(--g)) translateY(calc(var(--r) * .5)) scaleY(.4); opacity: 1; } to { transform: rotate(var(--g)) translateY(calc(var(--r) * 1.25)) scaleY(1); opacity: 0; } }
+
+/* Cú đạp vào chỗ bấm trái. */
+.no, .lanh { position: fixed; z-index: 2147482700; pointer-events: none; opacity: var(--mo, 1); }
+.no svg { position: absolute; width: calc(var(--r) * 2.4); height: calc(var(--r) * 2.4); margin: calc(var(--r) * -1.2); animation: no .42s cubic-bezier(.2, .9, .3, 1) both; }
+.no i { position: absolute; left: 0; top: -1.75px; width: calc(var(--r) * .55 * var(--d)); height: 3.5px; border-radius: 4px; background: #46200f; transform-origin: 0 50%; animation: vet .4s cubic-bezier(.15, .8, .3, 1) both; }
+.no b { position: absolute; left: 0; top: 0; width: 11px; height: 11px; margin: -6px; border-radius: 50%; background: #f6e3c8; border: 2px solid #46200f; box-sizing: border-box; animation: bui .56s cubic-bezier(.15, .7, .3, 1) both; }
+@keyframes no { 0% { transform: scale(.2) rotate(-18deg); opacity: 1; } 35% { transform: scale(1.12) rotate(4deg); opacity: 1; } 60% { transform: scale(1) rotate(6deg); opacity: 1; } 100% { transform: scale(.7) rotate(14deg); opacity: 0; } }
+@keyframes vet { from { transform: rotate(var(--g)) translateX(calc(var(--r) * .7)) scaleX(.2); opacity: 1; } 60% { opacity: 1; } to { transform: rotate(var(--g)) translateX(calc(var(--r) * 1.7)) scaleX(1); opacity: 0; } }
+@keyframes bui { from { transform: scale(.2); opacity: 1; } 55% { opacity: 1; } to { transform: translate(var(--x), var(--y)) scale(var(--s)); opacity: 0; } }
+.lanh::before { content: ''; position: absolute; width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1); box-sizing: border-box; border-radius: 50%; border: 2.5px solid #7fd3ac; animation: song .5s cubic-bezier(.2, .8, .4, 1) both; }
+.lanh svg { position: absolute; width: 20px; height: 20px; margin: -10px; animation: lanh .62s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes lanh { from { transform: translate(0, 0) scale(0) rotate(-60deg); } 45% { transform: translate(var(--x), var(--y)) scale(var(--s)) rotate(0deg); opacity: 1; } to { transform: translate(calc(var(--x) * 1.15), calc(var(--y) * 1.15)) scale(0) rotate(50deg); opacity: 1; } }
+
+/* Dấu vết riêng của từng con ở chỗ bấm. */
+.hu { position: fixed; z-index: 2147481950; pointer-events: none; opacity: var(--mo, 1); } .hu > svg, .hu > i, .hu > i > svg, .hu-mon { position: absolute; left: 0; top: 0; overflow: visible; } .hu g { transform-box: view-box; }
+.hu path { stroke-linecap: round; } .hu .net { fill: none; stroke-dasharray: 1 2; }
+/* Xe cà rốt chở tệp của thỏ. */
+.xe-tho { position: fixed; left: 0; top: 0; z-index: 2147481950; pointer-events: none; opacity: var(--mo, 1); }
+.xe-tho .hu-mon { position: absolute; left: 0; top: 0; }

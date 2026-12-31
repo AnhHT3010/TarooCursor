@@ -1,0 +1,13 @@
+"""Bảng xoay: xoay.py <ảnh ra> <dáng> [con ...]. Mỗi con một hàng, vẽ ở các góc nhìn 0..180 độ (GOC đổi được danh sách góc). Cần WK."""
+import json, os, shutil, socket, subprocess, sys, tempfile, time
+from PIL import Image
+P = os.path.realpath(os.path.dirname(os.path.abspath(__file__)) + '/../../') + '/'; ra, dang, *con = sys.argv[1:]; con = con or ['meo-mun', 'tho', 'hamster', 'vit', 'mo-vit', 'capybara']; GOC = json.loads(os.environ.get('GOC', '[0,12,22,33,45,57,68,79,90,101,112,124,135,146,157,168,180]')); T = tempfile.mkdtemp(); O = int(os.environ.get('O', 95)); Z = O * .16 / 95; t = float(os.environ.get('T', .6))
+J = lambda f: open(f'{P}nhan-vat/khop/tranh/{f}.json').read()
+open(T + '/a.ts', 'w').write(f"""import {{ moSong, napXong, tinh, ve }} from '{P}nhan-vat/khop/hinh'; const B:any={{{','.join(json.dumps(c) + ':' + J(c) for c in con)}}},D:any={J('do')};
+const G={json.dumps(GOC)},K={2*O},cv=document.createElement('canvas');cv.width=G.length*K;cv.height=Object.keys(B).length*K;cv.style.cssText='position:absolute;left:0;top:0;background:#dfe7ee;width:'+cv.width/2+'px';document.body.style.margin='0';document.body.append(cv);const g=cv.getContext('2d')!;
+Object.keys(B).forEach((id,i)=>{{const di=():void=>{{if(!napXong(['nhan-vat/khop/'+id+'.webp','nhan-vat/khop/do.webp'],di))return;G.forEach((h:number,j:number)=>{{const c=document.createElement('canvas');c.width=1640*{Z};c.height=2160*{Z};const s=moSong();const v=tinh(s,B[id],id,'{dang}',{t},{t},300,0,1,h);ve(c.getContext('2d')!,{Z},'nhan-vat/khop/'+id+'.webp',B[id],'nhan-vat/khop/do.webp',D,v,s);g.drawImage(c,j*K+K/2-820*{Z},(i+1)*K-12-1720*{Z})}})}};di()}});""")
+os.makedirs(T + '/nhan-vat'); os.symlink(P + 'nhan-vat/khop/tranh', T + '/nhan-vat/khop'); subprocess.run([P + 'node_modules/.bin/esbuild', T + '/a.ts', '--bundle', '--outfile=' + T + '/a.js', '--log-level=error'], check=True); open(T + '/a.html', 'w').write('<!doctype html><meta charset=utf8><body><script src=a.js></script>')
+W, H = len(GOC) * O, len(con) * O; json.dump([dict(wait=1800), dict(shot=T + '/o.png', rect=[0, 0, W, H])], open(T + '/b.json', 'w'))
+with socket.socket() as s: s.bind(('127.0.0.1', 0)); C = s.getsockname()[1]
+sv = subprocess.Popen([sys.executable, '-m', 'http.server', str(C), '--bind', '127.0.0.1', '-d', T], stdout=-3, stderr=-3); time.sleep(.5); o = subprocess.run([os.environ['WK'], f'http://127.0.0.1:{C}/a.html', str(W), str(H), T + '/b.json'], capture_output=True, text=True).stdout; sv.kill()
+print('\n'.join(l for l in o.splitlines() if 'ERR' in l or 'rror' in l)[:800]); Image.open(T + '/o.png').convert('RGB').save(ra); shutil.rmtree(T)

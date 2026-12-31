@@ -1,0 +1,23 @@
+name: build
+on:
+  push: { branches: [main], tags: ['v*'] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: macos-15
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm kiem-kieu
+      - run: ./scripts/dong-goi.sh --phat-hanh
+      - uses: actions/upload-artifact@v4
+        with: { name: TarooCursor, path: 'ra/TarooCursor-*.zip' }
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: gh release create "$GITHUB_REF_NAME" ra/TarooCursor-*.zip --draft --generate-notes
+        env: { GH_TOKEN: '${{ github.token }}' }

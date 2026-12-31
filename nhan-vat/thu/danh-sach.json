@@ -1,0 +1,38 @@
+[
+ {
+  "id": "meo-mun",
+  "ten": "Mèo Mun",
+  "moTa": "Mèo đen mắt vàng, hay rình rồi vồ con trỏ.",
+  "rieng": "Rình rồi vồ"
+ },
+ {
+  "id": "tho",
+  "ten": "Thỏ Bông",
+  "moTa": "Thỏ trắng quàng khăn tím, tai vểnh theo từng bước chạy.",
+  "rieng": "Gặm cà rốt"
+ },
+ {
+  "id": "hamster",
+  "ten": "Hamster Vũ Trụ",
+  "moTa": "Phi hành gia tí hon, biết bay lơ lửng.",
+  "rieng": "Bay lơ lửng"
+ },
+ {
+  "id": "vit",
+  "ten": "Vịt Vàng",
+  "moTa": "Lạch bạch theo sau chuột, vỗ cánh kêu to.",
+  "rieng": "Vỗ cánh kêu"
+ },
+ {
+  "id": "mo-vit",
+  "ten": "Thám Tử Mỏ Vịt",
+  "moTa": "Thú mỏ vịt xanh ngọc, đội mũ săn, lúc nào cũng cầm kính lúp.",
+  "rieng": "Soi kính lúp"
+ },
+ {
+  "id": "capybara",
+  "ten": "Chủ Tịch Capy",
+  "moTa": "Capybara mặc vest đi ngoại giao, quả yuzu không bao giờ rơi.",
+  "rieng": "Đóng dấu văn bản"
+ }
+]

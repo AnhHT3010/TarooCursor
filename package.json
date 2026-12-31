@@ -1,0 +1,13 @@
+{
+  "name": "taroo-cursor",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "web": "node scripts/dung-web.mjs",
+    "kiem-kieu": "tsc --noEmit",
+    "app": "./scripts/dong-goi.sh",
+    "cai": "./scripts/dong-goi.sh --cai"
+  },
+  "devDependencies": { "esbuild": "^0.25.0", "typescript": "^5.9.0" }
+}

@@ -1,0 +1,8 @@
+node_modules/
+ra/
+.build/
+__pycache__/
+.DS_Store
+# Phương án logo cũ và biểu tượng tên cũ, app không dùng
+tai-nguyen/logo/mau/
+tai-nguyen/BanTro.icns

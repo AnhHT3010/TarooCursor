@@ -1,0 +1,205 @@
+{
+ "moTa": "",
+ "co": {
+  "nhoNhat": 32,
+  "lonNhat": 320,
+  "macDinh": 80
+ },
+ "mau": [],
+ "bangMau": [],
+ "hanh": [
+  {
+   "khoa": "theo",
+   "ten": "Chạy theo con trỏ",
+   "moTa": "Tắt thì nhân vật ở yên một góc.",
+   "nhom": "Theo chuột",
+   "macDinh": true
+  },
+  {
+   "khoa": "bam",
+   "ten": "Vẫy tay khi bạn bấm chuột",
+   "nhom": "Theo chuột",
+   "macDinh": true
+  },
+  {
+   "khoa": "cuon",
+   "ten": "Chơi theo khi cuộn trang",
+   "nhom": "Theo chuột",
+   "macDinh": true
+  },
+  {
+   "khoa": "lac",
+   "ten": "Chóng mặt khi lắc chuột",
+   "nhom": "Theo chuột",
+   "macDinh": true
+  },
+  {
+   "khoa": "conTro",
+   "ten": "Đổi điệu bộ theo loại con trỏ",
+   "moTa": "Ví dụ bàn tay chỉ, con trỏ gõ chữ, dấu cấm.",
+   "nhom": "Theo chuột",
+   "macDinh": true
+  },
+  {
+   "khoa": "keo",
+   "ten": "Giúp một tay khi bạn giữ nút, kéo đồ",
+   "moTa": "Dậm nút cùng bạn, đẩy tệp bạn kéo tới chỗ thả, cầm dây kéo cửa sổ.",
+   "nhom": "Theo việc bạn làm",
+   "macDinh": true
+  },
+  {
+   "khoa": "go",
+   "ten": "Gõ theo khi bạn gõ phím",
+   "moTa": "App chỉ biết là có gõ, không biết phím nào.",
+   "nhom": "Theo việc bạn làm",
+   "macDinh": true
+  },
+  {
+   "khoa": "chep",
+   "ten": "Phản ứng khi bạn sao chép",
+   "moTa": "Mỗi con một trò: tách đôi cà rốt, đẻ trứng, ghi sổ... App chỉ biết là vừa chép, không đọc nội dung.",
+   "nhom": "Theo việc bạn làm",
+   "macDinh": true
+  },
+  {
+   "khoa": "trang",
+   "ten": "Lắc lư khi bạn đổi ứng dụng",
+   "nhom": "Theo việc bạn làm",
+   "macDinh": false
+  },
+  {
+   "khoa": "vuot",
+   "ten": "Cho vuốt ve và nhấc lên",
+   "moTa": "Rê chuột trên người để vuốt, giữ và kéo để nhấc.",
+   "nhom": "Chơi cùng",
+   "macDinh": true
+  },
+  {
+   "khoa": "nghich",
+   "ten": "Giỡn lại khi bị bấm vào người",
+   "nhom": "Chơi cùng",
+   "macDinh": true
+  },
+  {
+   "khoa": "nghi",
+   "ten": "Ngủ khi bạn để yên",
+   "nhom": "Chơi cùng",
+   "macDinh": true
+  }
+ ],
+ "nhac": [
+  {
+   "loi": "Uống một ngụm nước nhé!",
+   "phut": 60,
+   "dongTac": "vui"
+  },
+  {
+   "loi": "Đứng dậy vươn vai một chút nào!",
+   "phut": 50,
+   "dongTac": "nhay"
+  },
+  {
+   "loi": "Nhìn ra xa 20 giây cho mắt nghỉ nhé.",
+   "phut": 30,
+   "dongTac": "gat"
+  }
+ ],
+ "trangThai": [
+  {
+   "khoa": "theo",
+   "ten": "Đi theo",
+   "dongTac": "chay",
+   "cach": "Rê chuột đi xa"
+  },
+  {
+   "khoa": "bamTrai",
+   "ten": "Bấm trái",
+   "dongTac": "vay",
+   "gan": true,
+   "cach": "Bấm chuột trái"
+  },
+  {
+   "khoa": "bamPhai",
+   "ten": "Bấm phải",
+   "dongTac": "chi",
+   "gan": true,
+   "cach": "Bấm chuột phải"
+  },
+  {
+   "khoa": "nut",
+   "ten": "Giữ nút",
+   "dongTac": "an",
+   "cach": "Nhấn giữ một nút, lúc con trỏ là bàn tay"
+  },
+  {
+   "khoa": "tep",
+   "ten": "Kéo tệp",
+   "dongTac": "om",
+   "cach": "Kéo một tệp, ảnh hay đường dẫn"
+  },
+  {
+   "khoa": "cuaSo",
+   "ten": "Kéo cửa sổ",
+   "dongTac": "day",
+   "cach": "Kéo hoặc kéo giãn một cửa sổ"
+  },
+  {
+   "khoa": "cuon",
+   "ten": "Cuộn",
+   "dongTac": "cuon",
+   "gan": true,
+   "cach": "Lăn con lăn hoặc vuốt hai ngón"
+  },
+  {
+   "khoa": "space",
+   "ten": "Space",
+   "dongTac": "nhay",
+   "gan": true,
+   "macDinh": "nhay",
+   "cach": "Nhấn phím Space"
+  },
+  {
+   "khoa": "go",
+   "ten": "Gõ phím",
+   "dongTac": "go",
+   "gan": true,
+   "cach": "Gõ phím bất kỳ"
+  },
+  {
+   "khoa": "chep",
+   "ten": "Sao chép",
+   "dongTac": "chup",
+   "gan": true,
+   "cach": "Nhấn ⌘C"
+  },
+  {
+   "khoa": "lac",
+   "ten": "Lắc mạnh",
+   "dongTac": "chong",
+   "cach": "Lắc chuột qua lại thật nhanh"
+  },
+  {
+   "khoa": "vuot",
+   "ten": "Vuốt ve",
+   "dongTac": "vuot",
+   "cach": "Rê chuột qua lại trên người"
+  },
+  {
+   "khoa": "nhac",
+   "ten": "Nhấc lên",
+   "dongTac": "nhac",
+   "cach": "Giữ chuột trên người rồi kéo"
+  },
+  {
+   "khoa": "ngu",
+   "ten": "Để yên",
+   "dongTac": "ngu",
+   "cach": "Không động vào chuột một lúc"
+  }
+ ],
+ "conTroMacDinh": {
+  "kieu": "muiTen",
+  "to": "#ffffff",
+  "vien": "#46200f"
+ }
+}

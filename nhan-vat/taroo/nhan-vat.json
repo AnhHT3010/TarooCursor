@@ -1,0 +1,302 @@
+{
+ "id": "taroo",
+ "ten": "Taroo",
+ "moTa": "Chú chuột túi tò mò, có chiếc túi thần kỳ đựng đủ thứ đồ.",
+ "co": {
+  "nhoNhat": 32,
+  "lonNhat": 320,
+  "macDinh": 80
+ },
+ "mau": [
+  {
+   "khoa": "cam",
+   "ten": "Lông"
+  },
+  {
+   "khoa": "kem",
+   "ten": "Bụng, má và tai"
+  },
+  {
+   "khoa": "vien",
+   "ten": "Nét viền"
+  },
+  {
+   "khoa": "hoPhach",
+   "ten": "Viền mắt"
+  }
+ ],
+ "bangMau": [
+  {
+   "id": "goc",
+   "ten": "Cam gốc",
+   "mau": {
+    "cam": "#eb823c",
+    "kem": "#fcd7a3",
+    "vien": "#46200f",
+    "hoPhach": "#dc9a2a"
+   }
+  },
+  {
+   "id": "tro",
+   "ten": "Xám tro",
+   "mau": {
+    "cam": "#8e97a3",
+    "kem": "#e9edf2",
+    "vien": "#2b313b",
+    "hoPhach": "#d9a441"
+   }
+  },
+  {
+   "id": "socola",
+   "ten": "Sô-cô-la",
+   "mau": {
+    "cam": "#8a5638",
+    "kem": "#f0d2ae",
+    "vien": "#35190c",
+    "hoPhach": "#e0a53a"
+   }
+  },
+  {
+   "id": "bacha",
+   "ten": "Bạc hà",
+   "mau": {
+    "cam": "#5fbf9b",
+    "kem": "#e4f7ec",
+    "vien": "#143f35",
+    "hoPhach": "#e6b13c"
+   }
+  },
+  {
+   "id": "dao",
+   "ten": "Hồng đào",
+   "mau": {
+    "cam": "#f08a93",
+    "kem": "#ffe3dc",
+    "vien": "#5a1f2c",
+    "hoPhach": "#d99a35"
+   }
+  },
+  {
+   "id": "man",
+   "ten": "Tím mận",
+   "mau": {
+    "cam": "#9a74c9",
+    "kem": "#ece0fa",
+    "vien": "#2f1b4a",
+    "hoPhach": "#e3b045"
+   }
+  },
+  {
+   "id": "dem",
+   "ten": "Đêm",
+   "mau": {
+    "cam": "#56658a",
+    "kem": "#d3dcee",
+    "vien": "#141a29",
+    "hoPhach": "#f0b93e"
+   }
+  }
+ ],
+ "hanh": [
+  {
+   "khoa": "theo",
+   "ten": "Chạy theo con trỏ",
+   "moTa": "Tắt thì Taroo ở một góc và chỉ nhìn theo.",
+   "nhom": "Theo chuột",
+   "macDinh": true
+  },
+  {
+   "khoa": "bam",
+   "ten": "Vung tay khi bạn bấm chuột",
+   "nhom": "Theo chuột",
+   "macDinh": true
+  },
+  {
+   "khoa": "cuon",
+   "ten": "Lộn nhào khi cuộn trang",
+   "nhom": "Theo chuột",
+   "macDinh": true
+  },
+  {
+   "khoa": "lac",
+   "ten": "Chóng mặt khi lắc chuột",
+   "nhom": "Theo chuột",
+   "macDinh": true
+  },
+  {
+   "khoa": "conTro",
+   "ten": "Đổi điệu bộ theo loại con trỏ",
+   "moTa": "Ví dụ con trỏ kéo giãn, bàn tay nắm, dấu cấm.",
+   "nhom": "Theo chuột",
+   "macDinh": true
+  },
+  {
+   "khoa": "keo",
+   "ten": "Giúp một tay khi bạn giữ nút, kéo đồ",
+   "moTa": "Dậm nút cùng bạn, đẩy tệp bạn kéo tới chỗ thả, cầm dây kéo cửa sổ.",
+   "nhom": "Theo việc bạn làm",
+   "macDinh": true
+  },
+  {
+   "khoa": "go",
+   "ten": "Xem bạn gõ phím",
+   "moTa": "App chỉ biết là có gõ, không biết phím nào.",
+   "nhom": "Theo việc bạn làm",
+   "macDinh": true
+  },
+  {
+   "khoa": "chep",
+   "ten": "Chụp ảnh khi bạn sao chép",
+   "moTa": "App chỉ biết là vừa chép, không đọc nội dung.",
+   "nhom": "Theo việc bạn làm",
+   "macDinh": true
+  },
+  {
+   "khoa": "trang",
+   "ten": "Vẫy chào khi bạn đổi ứng dụng",
+   "nhom": "Theo việc bạn làm",
+   "macDinh": false
+  },
+  {
+   "khoa": "vuot",
+   "ten": "Cho vuốt ve và nhấc lên",
+   "moTa": "Rê chuột trên người để vuốt, giữ và kéo để nhấc. Thả từ cao thì Taroo bung dù.",
+   "nhom": "Chơi với Taroo",
+   "macDinh": true
+  },
+  {
+   "khoa": "nghich",
+   "ten": "Giỡn lại khi bị bấm vào người",
+   "nhom": "Chơi với Taroo",
+   "macDinh": true
+  },
+  {
+   "khoa": "tui",
+   "ten": "Lấy đồ từ túi thần kỳ",
+   "moTa": "Ván trượt, bóng bay, máy ảnh, dù và nhiều món khác.",
+   "nhom": "Chơi với Taroo",
+   "macDinh": true
+  },
+  {
+   "khoa": "nghi",
+   "ten": "Gãi tai, ngồi, ngủ khi bạn để yên",
+   "nhom": "Chơi với Taroo",
+   "macDinh": true
+  }
+ ],
+ "nhac": [
+  {
+   "loi": "Uống một ngụm nước nhé!",
+   "phut": 60,
+   "dongTac": "nuoc"
+  },
+  {
+   "loi": "Đứng dậy vươn vai một chút nào!",
+   "phut": 50,
+   "dongTac": "haiTay"
+  },
+  {
+   "loi": "Nhìn ra xa 20 giây cho mắt nghỉ nhé.",
+   "phut": 30,
+   "dongTac": "timKiem"
+  }
+ ],
+ "trangThai": [
+  {
+   "khoa": "theo",
+   "ten": "Đi theo",
+   "dongTac": "chay",
+   "cach": "Rê chuột đi xa"
+  },
+  {
+   "khoa": "bamTrai",
+   "ten": "Bấm trái",
+   "dongTac": "tayPhai",
+   "gan": true,
+   "cach": "Bấm chuột trái"
+  },
+  {
+   "khoa": "bamPhai",
+   "ten": "Bấm phải",
+   "dongTac": "menu",
+   "gan": true,
+   "cach": "Bấm chuột phải"
+  },
+  {
+   "khoa": "nut",
+   "ten": "Giữ nút",
+   "dongTac": "tayPhai",
+   "cach": "Nhấn giữ một nút, lúc con trỏ là bàn tay"
+  },
+  {
+   "khoa": "tep",
+   "ten": "Kéo tệp",
+   "dongTac": "haiTay",
+   "cach": "Kéo một tệp, ảnh hay đường dẫn"
+  },
+  {
+   "khoa": "cuaSo",
+   "ten": "Kéo cửa sổ",
+   "dongTac": "menu",
+   "cach": "Kéo hoặc kéo giãn một cửa sổ"
+  },
+  {
+   "khoa": "cuon",
+   "ten": "Cuộn",
+   "dongTac": "lan",
+   "gan": true,
+   "cach": "Lăn con lăn hoặc vuốt hai ngón"
+  },
+  {
+   "khoa": "space",
+   "ten": "Space",
+   "dongTac": "haiTay",
+   "gan": true,
+   "macDinh": "haiTay",
+   "cach": "Nhấn phím Space"
+  },
+  {
+   "khoa": "go",
+   "ten": "Gõ phím",
+   "dongTac": "go",
+   "gan": true,
+   "cach": "Gõ phím bất kỳ"
+  },
+  {
+   "khoa": "chep",
+   "ten": "Sao chép",
+   "dongTac": "chup",
+   "gan": true,
+   "cach": "Nhấn ⌘C"
+  },
+  {
+   "khoa": "lac",
+   "ten": "Lắc mạnh",
+   "dongTac": "nga",
+   "cach": "Lắc chuột qua lại thật nhanh"
+  },
+  {
+   "khoa": "vuot",
+   "ten": "Vuốt ve",
+   "dongTac": "vuot",
+   "cach": "Rê chuột qua lại trên người"
+  },
+  {
+   "khoa": "nhac",
+   "ten": "Nhấc lên",
+   "dongTac": "nhac",
+   "cach": "Giữ chuột trên người rồi kéo"
+  },
+  {
+   "khoa": "ngu",
+   "ten": "Để yên",
+   "dongTac": "ngu",
+   "cach": "Không động vào chuột một lúc"
+  }
+ ],
+ "conTroMacDinh": {
+  "kieu": "muiTen",
+  "to": "#ffffff",
+  "vien": "#46200f"
+ }
+}
